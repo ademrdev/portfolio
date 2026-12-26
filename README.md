@@ -108,6 +108,20 @@ hashed assets. `trailingSlash = 'always'`, so canonical/hreflang/sitemap
 URLs (`/`, `/en/`) match the prerendered output (`en/index.html`).
 `static/og.png` (1200×630) is the Open Graph / Twitter card image.
 
+## Design (redesign 2026-12-27)
+
+Ade judged the first build's UI/UX weak across hero, layout, colors,
+typography, and mobile. Redesign: dark-first "terminal lab" identity —
+ink background with blueprint grid + rust glow, rust-amber accent,
+signal-green reserved for availability, mono micro-labels, oversized
+display type, terminal status panel in the hero (texture, never a boot
+gate; the same facts are in prose), numbered sections, featured first
+project, hairline experience rows, panelled skills/contact. Mobile-first:
+section links collapse, CTAs go full-width, tap targets ≥44px. No
+webfonts and no new dependencies — system stacks only, so performance,
+CSP, and JS-off readability are unchanged. Content, claims, ID/EN copy,
+contact form, resume, and security headers were not touched.
+
 ## Decisions log (2026-12-26)
 
 - Direction B: recruiter-first redesign (instant hero, no boot gate).

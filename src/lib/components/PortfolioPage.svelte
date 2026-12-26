@@ -47,34 +47,45 @@
 		content="Ade Muhamad Ramdani — Software Engineer & IoT Specialist, Kuningan, Indonesia"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="theme-color" content="#06080a" />
 	<meta name="twitter:image" content="https://ademr.dev/og.png" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- static JSON-LD built from literals above -->
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
+<div class="lab-backdrop" aria-hidden="true"></div>
+<a
+	href="#main"
+	class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-30 focus:rounded-lg focus:bg-rust-500 focus:px-4 focus:py-2 focus:font-semibold focus:text-ink-950"
+>
+	{content.locale === 'id' ? 'Lewati ke konten' : 'Skip to content'}
+</a>
 <Header {content} />
-<main>
+<main id="main">
 	<Hero {content} />
 	<Projects {content} />
 	<Experience {content} />
 	<Skills {content} />
 	<ContactForm {content} />
 </main>
-<footer class="border-t border-zinc-200 py-8 dark:border-zinc-800">
+<footer class="border-t border-white/[0.08]">
 	<div
-		class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-5 text-sm text-zinc-600 dark:text-zinc-400"
+		class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-5 py-10 text-sm text-zinc-400 sm:px-8"
 	>
-		<span>{content.footer}</span>
+		<span class="font-mono text-xs tracking-wide">{content.footer}</span>
 		<span class="flex-1"></span>
 		<a
-			class="hover:underline"
+			class="font-medium text-zinc-300 transition-colors hover:text-rust-300 focus-visible:outline-2 focus-visible:outline-rust-400"
 			href="https://github.com/ademrdev"
 			target="_blank"
 			rel="noopener noreferrer"
 		>
-			GitHub @ademrdev
+			GitHub @ademrdev <span aria-hidden="true">↗</span>
 		</a>
-		<a class="hover:underline" href={resolve(content.alternateHref as '/' | 'en/')}>
+		<a
+			class="font-medium text-zinc-300 transition-colors hover:text-rust-300 focus-visible:outline-2 focus-visible:outline-rust-400"
+			href={resolve(content.alternateHref as '/' | 'en/')}
+		>
 			{content.alternateLabel}
 		</a>
 	</div>

@@ -4,7 +4,7 @@
 </script>
 
 <span
-	class="inline-flex items-center rounded-full border border-zinc-300 px-2.5 py-0.5 text-xs font-medium text-zinc-700 dark:border-zinc-700 dark:text-zinc-300"
+	class="inline-flex items-center rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 font-mono text-[11px] leading-none font-medium tracking-wide text-zinc-300"
 >
 	{@render children()}
 </span>

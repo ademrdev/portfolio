@@ -1,20 +1,87 @@
 @import 'tailwindcss';
 
+/*
+ * Design system — "terminal lab" (redesign 2026-12-27).
+ * Dark-first, recruiter-scannable: ink background, rust-amber accent
+ * (Rust/IoT identity), signal-green for availability only, mono
+ * micro-labels for the terminal texture. No webfonts: system stacks
+ * keep the page fast, CSP-simple, and readable with JS off.
+ */
 @theme {
-	--font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+	--font-mono:
+		ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace;
+
+	--color-ink-950: #06080a;
+	--color-ink-900: #0a0d10;
+	--color-ink-800: #11161b;
+	--color-ink-700: #1a2129;
+	--color-rust-300: #ffb08a;
+	--color-rust-400: #ff8a5c;
+	--color-rust-500: #f96d3b;
+	--color-rust-600: #e0521f;
+	--color-signal-400: #4ade80;
 }
 
 html {
 	scroll-behavior: smooth;
+	color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 body {
-	@apply bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+	@apply bg-ink-950 font-sans text-zinc-100 antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+::selection {
+	background: var(--color-rust-500);
+	color: #06080a;
+}
+
+/* Blueprint grid + faint rust glow on a fixed layer, so scrolling never
+   repaints it. Decorative only; fades out below the hero. */
+.lab-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background:
+		radial-gradient(60rem 32rem at 85% -10%, rgb(249 109 59 / 0.14), transparent 60%),
+		radial-gradient(48rem 28rem at -10% 30%, rgb(74 222 128 / 0.05), transparent 60%),
+		linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+		linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+	background-size:
+		auto,
+		auto,
+		72px 72px,
+		72px 72px;
+	mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+}
+
+/* Blinking terminal cursor in the hero panel. */
+@keyframes cursor-blink {
+	0%,
+	49% {
+		opacity: 1;
+	}
+	50%,
+	100% {
+		opacity: 0;
+	}
+}
+.term-cursor {
+	animation: cursor-blink 1.1s step-end infinite;
 }

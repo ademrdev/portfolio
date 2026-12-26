@@ -5,26 +5,37 @@
 
 	interface Props {
 		href?: string;
-		variant?: 'default' | 'outline';
+		variant?: 'default' | 'outline' | 'ghost';
 		type?: 'button' | 'submit';
 		disabled?: boolean;
+		class?: string;
 		children: Snippet;
 	}
 
-	let { href, variant = 'default', type = 'button', disabled = false, children }: Props = $props();
+	let {
+		href,
+		variant = 'default',
+		type = 'button',
+		disabled = false,
+		class: className = '',
+		children
+	}: Props = $props();
 
 	const base =
-		'inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50';
+		'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust-400 disabled:pointer-events-none disabled:opacity-50';
 	const styles = {
 		default:
-			'bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300',
+			'bg-rust-500 text-ink-950 shadow-[0_8px_30px_-8px_rgb(249_109_59/0.55)] hover:bg-rust-400 active:translate-y-px',
 		outline:
-			'border border-zinc-300 bg-transparent hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800'
+			'border border-white/15 bg-white/[0.03] text-zinc-100 hover:border-rust-400/60 hover:bg-white/[0.06] active:translate-y-px',
+		ghost: 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'
 	};
 </script>
 
 {#if href}
-	<a {href} class="{base} {styles[variant]}">{@render children()}</a>
+	<a {href} class="{base} {styles[variant]} {className}">{@render children()}</a>
 {:else}
-	<button {type} {disabled} class="{base} {styles[variant]}">{@render children()}</button>
+	<button {type} {disabled} class="{base} {styles[variant]} {className}">
+		{@render children()}
+	</button>
 {/if}
