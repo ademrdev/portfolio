@@ -3,7 +3,7 @@ import type { PortfolioContent } from './types';
 /** Bahasa Indonesia — primary locale, served at `/`. */
 export const id: PortfolioContent = {
 	locale: 'id',
-	metaTitle: 'Ade Muhamad Ramdani — Software Engineer & IoT Specialist',
+	metaTitle: 'Ade Muhamad Ramdani — Software Engineer & Spesialis IoT',
 	metaDescription:
 		'Software engineer spesialisasi Rust, embedded systems, IoT, dan full-stack. 6+ tahun membangun sistem production-grade dari firmware hingga backend. Terbuka untuk kerja full-time dan proyek freelance.',
 	nav: {
@@ -16,8 +16,9 @@ export const id: PortfolioContent = {
 	hero: {
 		role: 'Software Engineer & IoT Specialist',
 		headline: 'Saya membangun sistem dari firmware hingga backend.',
-		sub: 'Spesialisasi Rust, embedded systems, IoT, AI/ML, dan pengembangan full-stack — sistem production-grade yang andal, terukur, dan mudah dirawat.',
+		sub: 'Spesialisasi Rust, embedded systems, IoT, dan pengembangan full-stack — sistem production-grade yang andal, terukur, dan mudah dirawat.',
 		availability: 'Terbuka untuk peluang full-time dan proyek freelance',
+		location: 'Kuningan, Jawa Barat, Indonesia',
 		ctaProjects: 'Lihat proyek',
 		ctaContact: 'Hubungi saya',
 		stats: [
@@ -65,7 +66,7 @@ export const id: PortfolioContent = {
 			description:
 				'Tooling open source seputar OpenTelemetry di ekosistem Rust — tracing dan metrik tanpa mengorbankan performa.',
 			stack: ['Rust', 'OpenTelemetry', 'Observability'],
-			href: 'https://github.com/ademrdev',
+			href: null, // no public repo under ademrdev (verified 2026-12-26); do not link to profile
 			confidential: false
 		},
 		{
@@ -74,7 +75,7 @@ export const id: PortfolioContent = {
 			description:
 				'Utilitas open source untuk mengelola konfigurasi lingkungan pengembangan secara deklaratif dan dapat direproduksi.',
 			stack: ['Rust', 'CLI', 'DevTools'],
-			href: 'https://github.com/ademrdev',
+			href: null, // no public repo under ademrdev (verified 2026-12-26); do not link to profile
 			confidential: false
 		},
 		{
@@ -83,7 +84,7 @@ export const id: PortfolioContent = {
 			description:
 				'Tooling untuk lingkungan pengembangan yang reproduksibel dengan Nix flakes — satu perintah, lingkungan yang sama di semua mesin.',
 			stack: ['Nix', 'DevTools', 'Reproducibility'],
-			href: 'https://github.com/ademrdev',
+			href: null, // no public repo under ademrdev (verified 2026-12-26); do not link to profile
 			confidential: false
 		}
 	],
@@ -139,9 +140,11 @@ export const id: PortfolioContent = {
 		sending: 'Mengirim…',
 		success: 'Terima kasih — pesan terkirim. Saya akan membalas ke email Anda.',
 		error: 'Pengiriman gagal. Coba lagi sebentar lagi.',
-		invalid: 'Periksa kembali isian formulir (nama, email valid, pesan minimal 10 karakter).'
+		invalid: 'Periksa kembali isian formulir (nama, email valid, pesan minimal 10 karakter).',
+		privacy:
+			'Privasi: nama, email, dan pesan Anda hanya digunakan untuk membalas pesan ini. Tidak dijual, tidak untuk newsletter, dan tidak dibagikan ke pihak lain.'
 	},
 	footer: 'Ade Muhamad Ramdani — Kuningan, Jawa Barat, Indonesia',
 	alternateLabel: 'English',
-	alternateHref: '/en'
+	alternateHref: 'en/'
 };

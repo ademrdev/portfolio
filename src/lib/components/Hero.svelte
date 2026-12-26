@@ -13,9 +13,13 @@
 		{content.hero.headline}
 	</p>
 	<p class="mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">{content.hero.sub}</p>
-	<p class="mt-5 inline-flex items-center gap-2 text-sm font-medium">
-		<span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-		{content.hero.availability}
+	<p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium">
+		<span class="inline-flex items-center gap-2">
+			<span class="size-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+			{content.hero.availability}
+		</span>
+		<span aria-hidden="true" class="text-zinc-400">·</span>
+		<span>{content.hero.location}</span>
 	</p>
 	<div class="mt-7 flex flex-wrap gap-3">
 		<Button href="#projects">{content.hero.ctaProjects}</Button>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import type { PortfolioContent } from '../content/types';
 	import { validateContact, type InquiryKind } from '../domain/contact';
 	import Button from './ui/button.svelte';
@@ -11,13 +12,19 @@
 	let message = $state('');
 	let website = $state(''); // honeypot
 	let status = $state<'idle' | 'sending' | 'success' | 'error' | 'invalid'>('idle');
+	// Time trap: bots submit instantly. Set on mount (not prerender) so the
+	// elapsed time the server checks is real.
+	let mountedAt = 0;
+	onMount(() => {
+		mountedAt = Date.now();
+	});
 
 	const inputClass =
 		'mt-1.5 w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-zinc-700 dark:bg-zinc-900';
 
 	async function submit(event: SubmitEvent) {
 		event.preventDefault();
-		const input = { name, email, kind, message, website };
+		const input = { name, email, kind, message, website, elapsedMs: Date.now() - mountedAt };
 		if (validateContact(input).length > 0) {
 			status = 'invalid';
 			return;
@@ -74,6 +81,7 @@
 				{status === 'sending' ? content.form.sending : content.form.send}
 			</Button>
 		</div>
+		<p class="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">{content.form.privacy}</p>
 		{#if status === 'success'}
 			<p role="status" class="text-sm font-medium text-emerald-700 dark:text-emerald-400">
 				{content.form.success}

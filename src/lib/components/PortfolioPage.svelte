@@ -39,7 +39,15 @@
 	<meta property="og:description" content={content.metaDescription} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:locale" content={content.locale === 'id' ? 'id_ID' : 'en_US'} />
-	<meta name="twitter:card" content="summary" />
+	<meta property="og:image" content="https://ademr.dev/og.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Ade Muhamad Ramdani — Software Engineer & IoT Specialist, Kuningan, Indonesia"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image" content="https://ademr.dev/og.png" />
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- static JSON-LD built from literals above -->
 	{@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
@@ -66,7 +74,7 @@
 		>
 			GitHub @ademrdev
 		</a>
-		<a class="hover:underline" href={resolve(content.alternateHref as '/' | '/en')}>
+		<a class="hover:underline" href={resolve(content.alternateHref as '/' | 'en/')}>
 			{content.alternateLabel}
 		</a>
 	</div>

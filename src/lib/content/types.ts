@@ -37,6 +37,7 @@ export interface PortfolioContent {
 		headline: string;
 		sub: string;
 		availability: string;
+		location: string;
 		ctaProjects: string;
 		ctaContact: string;
 		stats: { value: string; label: string }[];
@@ -65,6 +66,7 @@ export interface PortfolioContent {
 		success: string;
 		error: string;
 		invalid: string;
+		privacy: string;
 	};
 	footer: string;
 	alternateLabel: string;

@@ -11,8 +11,8 @@
 		class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3 text-sm"
 		aria-label="Main"
 	>
-		<a href={resolve(content.locale === 'id' ? '/' : '/en')} class="font-mono font-semibold">
-			ademr<span class="text-emerald-600 dark:text-emerald-400">.dev</span>
+		<a href={resolve(content.locale === 'id' ? '/' : 'en/')} class="font-mono font-semibold">
+			ademr<span class="text-emerald-700 dark:text-emerald-400">.dev</span>
 		</a>
 		<span class="flex-1"></span>
 		<a class="hover:underline" href="#projects">{content.nav.projects}</a>
@@ -28,7 +28,7 @@
 		</a>
 		<a
 			class="hover:underline"
-			href={resolve(content.alternateHref as '/' | '/en')}
+			href={resolve(content.alternateHref as '/' | 'en/')}
 			hreflang={content.locale === 'id' ? 'en' : 'id'}
 		>
 			{content.alternateLabel}

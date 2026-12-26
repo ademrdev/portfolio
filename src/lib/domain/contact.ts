@@ -11,6 +11,8 @@ export interface ContactInput {
 	message: string;
 	/** Honeypot: real users leave this empty. */
 	website?: string;
+	/** Milliseconds between form mount and submit (time trap). */
+	elapsedMs?: number;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -26,7 +28,11 @@ export function validateContact(input: ContactInput): string[] {
 	return errors;
 }
 
-/** True when the honeypot suggests a bot submission. */
+/** Minimum plausible time for a human to fill the form. */
+export const MIN_FILL_MS = 3000;
+
+/** True when honeypot or time trap suggests a bot submission. */
 export function isSpam(input: ContactInput): boolean {
-	return Boolean(input.website && input.website.trim().length > 0);
+	if (input.website && input.website.trim().length > 0) return true;
+	return typeof input.elapsedMs !== 'number' || input.elapsedMs < MIN_FILL_MS;
 }

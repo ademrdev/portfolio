@@ -48,19 +48,35 @@ npm run preview    # preview the production build
 ## Contact form
 
 The form POSTs JSON to `/api/contact` (Pages Function). It validates
-server-side, silently drops honeypot spam, and forwards to the URL in the
+server-side and silently drops spam (honeypot + time trap: submissions
+under 3s after the form mounts, or without a plausible elapsed time), and
+rate-limits each IP to 5 submissions per 10 minutes (best-effort,
+isolate-local memory). It then forwards to the URL in the
 `CONTACT_WEBHOOK_URL` environment variable, configured in the Cloudflare
 Pages project settings — never commit the value. Without it the endpoint
 returns 503 and the UI shows its error state rather than faking success.
 In local `vite preview` there is no Function runtime, so submission shows
 the error state; use `wrangler pages dev` to test the endpoint locally.
+Unit tests (`functions/api/contact.spec.ts`) exercise the Function with a
+mock webhook — no network or secrets needed.
+
+Turnstile is deliberately not wired up yet (KISS): honeypot + time trap +
+rate limit first. If spam still gets through after launch, add Cloudflare
+Turnstile (free tier): render the widget in `ContactForm.svelte`, send its
+token, and verify it server-side in the Function before forwarding.
+
+Privacy: the form states (ID + EN) that name/email/message are used only to
+reply to the inquiry — not sold, no newsletter, not shared.
 
 ## Resume
 
 `static/resume.pdf` is a refined one-page resume generated from the same
-verified claims as the site (6+ years, 10+ projects, CTO/Rust/freelance
-history, named projects + Relora). It intentionally contains no email or
-phone; contact goes through the site form.
+claims as the site (6+ years, 10+ projects, CTO/Rust/freelance history,
+named projects + Relora). Currency checked 2026-12-26: dates, roles, and
+projects match the site copy exactly. It intentionally contains no email
+or phone; contact goes through the site form. The original resume on the
+old site could not be downloaded (boot-gated, no exposed link), so Ade
+should diff this against his original and swap if he prefers it.
 
 ## Dependency policy
 
@@ -71,6 +87,26 @@ the npm registry on 2026-12-26). Two deliberate exceptions:
   `@sveltejs/ts-content-mapper`, which currently has a peer-dependency
   conflict in this tree; svelte-check is clean on 6.0.3.
 - `@types/node` stays on 24.x to match the Node 24 runtime used to build.
+
+## Claims confirmation (2026-12-26)
+
+Ade confirmed the old-site claims are accurate: 6+ years, 10+ projects,
+CTO PT Sans Athan Group Jan 2025–Apr 2026, Rust Engineer Sep–Dec 2024,
+freelance 2020–2024, named projects (Viswork/MyRTS confidential,
+otel-rs/dotling/flakeenv) + Relora, and that the downloadable resume may
+be refined/attached. Audit follow-ups applied the same day: AI/ML removed
+from the hero/resume summary (no public proof project to back a
+specialization claim), otel-rs/dotling/flakeenv unlinked (no public repos
+under `ademrdev` — verified via GitHub API; only Relora is public), and
+Kuningan location shown in the hero.
+
+## Security headers & URLs
+
+`static/_headers` ships Cloudflare Pages security headers (CSP, nosniff,
+frame denial, referrer/permissions policy, HSTS) and immutable caching for
+hashed assets. `trailingSlash = 'always'`, so canonical/hreflang/sitemap
+URLs (`/`, `/en/`) match the prerendered output (`en/index.html`).
+`static/og.png` (1200×630) is the Open Graph / Twitter card image.
 
 ## Decisions log (2026-12-26)
 

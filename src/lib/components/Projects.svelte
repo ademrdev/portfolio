@@ -33,7 +33,7 @@
 					>
 						{content.viewProject} →
 					</a>
-				{:else}
+				{:else if project.confidential}
 					<p class="mt-4 text-sm text-zinc-500 italic">{content.confidentialNote}</p>
 				{/if}
 			</Card>

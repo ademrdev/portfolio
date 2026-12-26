@@ -5,7 +5,8 @@ const valid: ContactInput = {
 	name: 'Sari Recruiter',
 	email: 'sari@example.com',
 	kind: 'job',
-	message: 'Halo Ade, kami tertarik dengan profil Anda untuk posisi Rust engineer.'
+	message: 'Halo Ade, kami tertarik dengan profil Anda untuk posisi Rust engineer.',
+	elapsedMs: 30_000
 };
 
 describe('validateContact', () => {
@@ -27,8 +28,13 @@ describe('validateContact', () => {
 });
 
 describe('isSpam', () => {
-	it('flags filled honeypot only', () => {
+	it('flags filled honeypot', () => {
 		expect(isSpam(valid)).toBe(false);
 		expect(isSpam({ ...valid, website: 'http://spam.example' })).toBe(true);
+	});
+
+	it('flags instant or missing time-trap submissions', () => {
+		expect(isSpam({ ...valid, elapsedMs: 100 })).toBe(true);
+		expect(isSpam({ ...valid, elapsedMs: undefined })).toBe(true);
 	});
 });

@@ -1,11 +1,21 @@
 /**
  * Cloudflare Pages Function: POST /api/contact
  *
- * Validates the submission, drops honeypot spam silently, and forwards to
- * CONTACT_WEBHOOK_URL (set in the Cloudflare Pages project settings — never
- * commit the value). Without the env var it returns 503 so the UI shows its
- * error state instead of pretending the message was delivered.
+ * Validates the submission, drops spam silently (honeypot + time trap),
+ * rate-limits per IP, and forwards to CONTACT_WEBHOOK_URL (set in the
+ * Cloudflare Pages project settings — never commit the value). Without the
+ * env var it returns 503 so the UI shows its error state instead of
+ * pretending the message was delivered.
  * No public email/phone is exposed anywhere on the site.
+ *
+ * Spam layers (KISS, no third-party captcha by default):
+ * 1. Honeypot field real users never fill.
+ * 2. Time trap: submissions faster than MIN_FILL_MS after form mount, or
+ *    without a plausible elapsed time, are dropped as bots.
+ * 3. Per-IP rate limit (best-effort, isolate-local memory — Cloudflare may
+ *    run several isolates, so treat this as a brake, not a guarantee).
+ * If abuse still gets through, add Cloudflare Turnstile (free) and verify
+ * its token here before forwarding; see README.
  */
 
 interface Env {
@@ -18,9 +28,17 @@ interface ContactBody {
 	kind?: unknown;
 	message?: unknown;
 	website?: unknown;
+	elapsedMs?: unknown;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MIN_FILL_MS = 3000;
+const MAX_FILL_MS = 24 * 60 * 60 * 1000;
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+
+/** Isolate-local rate-limit buckets: ip -> submission timestamps. */
+const buckets = new Map<string, number[]>();
 
 function json(body: unknown, status: number): Response {
 	return new Response(JSON.stringify(body), {
@@ -29,7 +47,24 @@ function json(body: unknown, status: number): Response {
 	});
 }
 
+/** True when this IP exceeded RATE_LIMIT submissions in the window. */
+function rateLimited(ip: string, now: number): boolean {
+	const recent = (buckets.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
+	if (recent.length >= RATE_LIMIT) {
+		buckets.set(ip, recent);
+		return true;
+	}
+	recent.push(now);
+	buckets.set(ip, recent);
+	return false;
+}
+
 export async function onRequestPost(context: { request: Request; env: Env }): Promise<Response> {
+	const ip = context.request.headers.get('cf-connecting-ip') ?? 'unknown';
+	if (rateLimited(ip, Date.now())) {
+		return json({ ok: false, error: 'rate-limited' }, 429);
+	}
+
 	let body: ContactBody;
 	try {
 		body = (await context.request.json()) as ContactBody;
@@ -42,8 +77,13 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
 	const kind = typeof body.kind === 'string' ? body.kind : '';
 	const message = typeof body.message === 'string' ? body.message.trim() : '';
 	const website = typeof body.website === 'string' ? body.website.trim() : '';
+	const elapsedMs = typeof body.elapsedMs === 'number' ? body.elapsedMs : NaN;
 
-	if (website) return json({ ok: true }, 200); // honeypot: pretend success
+	// Spam: pretend success so bots learn nothing.
+	if (website) return json({ ok: true }, 200);
+	if (!Number.isFinite(elapsedMs) || elapsedMs < MIN_FILL_MS || elapsedMs > MAX_FILL_MS) {
+		return json({ ok: true }, 200);
+	}
 	if (
 		name.length < 2 ||
 		!EMAIL_RE.test(email) ||

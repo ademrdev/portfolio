@@ -16,8 +16,9 @@ export const en: PortfolioContent = {
 	hero: {
 		role: 'Software Engineer & IoT Specialist',
 		headline: 'I build systems from firmware to backend.',
-		sub: 'Specializing in Rust, embedded systems, IoT, AI/ML, and full-stack development — production-grade systems that are reliable, measurable, and maintainable.',
+		sub: 'Specializing in Rust, embedded systems, IoT, and full-stack development — production-grade systems that are reliable, measurable, and maintainable.',
 		availability: 'Available for full-time roles and freelance projects',
+		location: 'Kuningan, West Java, Indonesia',
 		ctaProjects: 'View projects',
 		ctaContact: 'Contact me',
 		stats: [
@@ -65,7 +66,7 @@ export const en: PortfolioContent = {
 			description:
 				'Open-source tooling around OpenTelemetry in the Rust ecosystem — tracing and metrics without giving up performance.',
 			stack: ['Rust', 'OpenTelemetry', 'Observability'],
-			href: 'https://github.com/ademrdev',
+			href: null, // no public repo under ademrdev (verified 2026-12-26); do not link to profile
 			confidential: false
 		},
 		{
@@ -74,7 +75,7 @@ export const en: PortfolioContent = {
 			description:
 				'Open-source utility for managing development-environment configuration declaratively and reproducibly.',
 			stack: ['Rust', 'CLI', 'DevTools'],
-			href: 'https://github.com/ademrdev',
+			href: null, // no public repo under ademrdev (verified 2026-12-26); do not link to profile
 			confidential: false
 		},
 		{
@@ -83,7 +84,7 @@ export const en: PortfolioContent = {
 			description:
 				'Tooling for reproducible development environments with Nix flakes — one command, the same environment on every machine.',
 			stack: ['Nix', 'DevTools', 'Reproducibility'],
-			href: 'https://github.com/ademrdev',
+			href: null, // no public repo under ademrdev (verified 2026-12-26); do not link to profile
 			confidential: false
 		}
 	],
@@ -139,7 +140,9 @@ export const en: PortfolioContent = {
 		sending: 'Sending…',
 		success: 'Thank you — your message was sent. I will reply to your email.',
 		error: 'Sending failed. Please try again shortly.',
-		invalid: 'Please check the form (name, valid email, message of at least 10 characters).'
+		invalid: 'Please check the form (name, valid email, message of at least 10 characters).',
+		privacy:
+			'Privacy: your name, email, and message are used only to reply to this inquiry. They are not sold, used for a newsletter, or shared with anyone else.'
 	},
 	footer: 'Ade Muhamad Ramdani — Kuningan, West Java, Indonesia',
 	alternateLabel: 'Bahasa Indonesia',
