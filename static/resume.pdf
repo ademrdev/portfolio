@@ -1,0 +1,66 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2294 >>
+stream
+BT /F2 18 Tf 56 780 Td (ADE MUHAMAD RAMDANI) Tj ET
+BT /F1 12 Tf 56 755 Td (Software Engineer & IoT Specialist) Tj ET
+BT /F1 10 Tf 56 736 Td (Kuningan, Jawa Barat, Indonesia | ademr.dev | github.com/ademrdev) Tj ET
+BT /F1 10 Tf 56 719 Td (Contact via the form at ademr.dev) Tj ET
+BT /F1 10 Tf 56 702 Td () Tj ET
+BT /F2 12 Tf 56 685 Td (SUMMARY) Tj ET
+BT /F1 10 Tf 56 666 Td (Software engineer specializing in Rust, embedded systems, IoT, AI/ML, and) Tj ET
+BT /F1 10 Tf 56 649 Td (full-stack development. 6+ years building production-grade systems from) Tj ET
+BT /F1 10 Tf 56 632 Td (firmware to backends. Available for full-time and freelance work.) Tj ET
+BT /F1 10 Tf 56 615 Td () Tj ET
+BT /F2 12 Tf 56 598 Td (EXPERIENCE) Tj ET
+BT /F2 11 Tf 56 579 Td (Chief Technology Officer - PT Sans Athan Group \(Jan 2025 - Apr 2026\)) Tj ET
+BT /F1 10 Tf 56 561 Td (Led technology direction and product delivery: system architecture,) Tj ET
+BT /F1 10 Tf 56 544 Td (stack decisions, and team engineering quality.) Tj ET
+BT /F2 11 Tf 56 527 Td (Rust Engineer \(Sep 2024 - Dec 2024\)) Tj ET
+BT /F1 10 Tf 56 509 Td (Built high-performance backend services in Rust, including data) Tj ET
+BT /F1 10 Tf 56 492 Td (integration and observability.) Tj ET
+BT /F2 11 Tf 56 475 Td (Freelance Software Engineer \(2020 - 2024\)) Tj ET
+BT /F1 10 Tf 56 457 Td (Shipped 10+ client projects: full-stack applications, IoT/embedded) Tj ET
+BT /F1 10 Tf 56 440 Td (systems, and internal tooling from concept to production.) Tj ET
+BT /F1 10 Tf 56 423 Td () Tj ET
+BT /F2 12 Tf 56 406 Td (SELECTED PROJECTS) Tj ET
+BT /F1 10 Tf 56 387 Td (Relora - async Rust ORM for PostgreSQL & SQLite \(github.com/ademrdev/relora\)) Tj ET
+BT /F1 10 Tf 56 370 Td (Viswork, MyRTS - B2G platforms \(confidential, details on request\)) Tj ET
+BT /F1 10 Tf 56 353 Td (otel-rs, dotling, flakeenv - open-source Rust/Nix tooling) Tj ET
+BT /F1 10 Tf 56 336 Td () Tj ET
+BT /F2 12 Tf 56 319 Td (SKILLS) Tj ET
+BT /F1 10 Tf 56 300 Td (Systems: Rust, Embedded Linux, IoT, GPIO/I2C, Firmware) Tj ET
+BT /F1 10 Tf 56 283 Td (Backend: PostgreSQL, SQLite, API design, Async systems, Docker) Tj ET
+BT /F1 10 Tf 56 266 Td (Frontend: SvelteKit, TypeScript, Tailwind CSS, WebRTC) Tj ET
+BT /F1 10 Tf 56 249 Td (Platform: Nix/NixOS, Linux, CI/CD, OpenTelemetry, Git) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002597 00000 n 
+0000002667 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2742
+%%EOF
