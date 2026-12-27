@@ -51,10 +51,16 @@ The form POSTs JSON to `/api/contact` (Pages Function). It validates
 server-side and silently drops spam (honeypot + time trap: submissions
 under 3s after the form mounts, or without a plausible elapsed time), and
 rate-limits each IP to 5 submissions per 10 minutes (best-effort,
-isolate-local memory). It then forwards to the URL in the
-`CONTACT_WEBHOOK_URL` environment variable, configured in the Cloudflare
-Pages project settings — never commit the value. Without it the endpoint
-returns 503 and the UI shows its error state rather than faking success.
+isolate-local memory). It then delivers through the `MAILER` service
+binding to the private `portfolio-contact-mailer` Worker
+(`workers/contact-mailer/`), which sends via Cloudflare Email Sending
+from `contact@ademr.dev` to Ade's verified inbox with reply-to set to the
+sender. This is $0 (Workers Free sends free to verified destination
+addresses) and needs no API key or secret; the Worker's `send_email`
+binding is locked to that one destination and the Worker has no public
+route. `CONTACT_WEBHOOK_URL` remains an optional fallback. With neither
+configured the endpoint returns 503 and the UI shows its error state
+rather than faking success.
 In local `vite preview` there is no Function runtime, so submission shows
 the error state; use `wrangler pages dev` to test the endpoint locally.
 Unit tests (`functions/api/contact.spec.ts`) exercise the Function with a

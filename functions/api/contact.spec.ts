@@ -56,6 +56,21 @@ describe('POST /api/contact', () => {
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 
+	it('delivers through the MAILER service binding when present', async () => {
+		const mailerFetch = vi.fn((_req: Request) => {
+			void _req;
+			return Promise.resolve(new Response('{"ok":true}', { status: 200 }));
+		});
+		const res = await onRequestPost({
+			request: request(valid),
+			env: { MAILER: { fetch: mailerFetch } }
+		});
+		expect(res.status).toBe(200);
+		expect(mailerFetch).toHaveBeenCalledTimes(1);
+		const sent = (await mailerFetch.mock.calls[0][0].json()) as Record<string, unknown>;
+		expect(sent).toMatchObject({ name: valid.name, email: valid.email, kind: 'job' });
+	});
+
 	it('rejects invalid fields and reports missing webhook honestly', async () => {
 		const env = { CONTACT_WEBHOOK_URL: 'https://webhook.example/hook' };
 		expect(

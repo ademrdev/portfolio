@@ -2,11 +2,12 @@
  * Cloudflare Pages Function: POST /api/contact
  *
  * Validates the submission, drops spam silently (honeypot + time trap),
- * rate-limits per IP, and forwards to CONTACT_WEBHOOK_URL (set in the
- * Cloudflare Pages project settings — never commit the value). Without the
- * env var it returns 503 so the UI shows its error state instead of
- * pretending the message was delivered.
- * No public email/phone is exposed anywhere on the site.
+ * rate-limits per IP, and delivers through the MAILER service binding to
+ * the private portfolio-contact-mailer Worker (workers/contact-mailer),
+ * which sends via Cloudflare Email Sending to Ade's verified inbox — $0,
+ * no API key or secret. CONTACT_WEBHOOK_URL remains a fallback if the
+ * binding is absent. With neither configured it returns 503 so the UI
+ * shows its error state instead of pretending delivery happened.
  *
  * Spam layers (KISS, no third-party captcha by default):
  * 1. Honeypot field real users never fill.
@@ -19,6 +20,9 @@
  */
 
 interface Env {
+	/** Service binding to the private portfolio-contact-mailer Worker. */
+	MAILER?: { fetch(request: Request): Promise<Response> };
+	/** Optional fallback webhook; never commit its value. */
 	CONTACT_WEBHOOK_URL?: string;
 }
 
@@ -94,14 +98,23 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
 		return json({ ok: false, error: 'invalid-fields' }, 422);
 	}
 
+	const payload = JSON.stringify({ name, email, kind, message, source: 'ademr.dev contact form' });
+	const init = { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload };
+
+	if (context.env.MAILER) {
+		const res = await context.env.MAILER.fetch(new Request('https://mailer/send', init));
+		if (!res.ok) {
+			const detail = (await res.json().catch(() => null)) as { code?: unknown } | null;
+			const code = typeof detail?.code === 'string' ? detail.code : 'unknown';
+			return json({ ok: false, error: 'delivery-failed', code }, 502);
+		}
+		return json({ ok: true }, 200);
+	}
+
 	const webhook = context.env.CONTACT_WEBHOOK_URL;
 	if (!webhook) return json({ ok: false, error: 'not-configured' }, 503);
 
-	const res = await fetch(webhook, {
-		method: 'POST',
-		headers: { 'content-type': 'application/json' },
-		body: JSON.stringify({ name, email, kind, message, source: 'ademr.dev contact form' })
-	});
+	const res = await fetch(webhook, init);
 	if (!res.ok) return json({ ok: false, error: 'delivery-failed' }, 502);
 	return json({ ok: true }, 200);
 }

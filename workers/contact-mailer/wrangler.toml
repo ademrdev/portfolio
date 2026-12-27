@@ -1,0 +1,12 @@
+# Private mailer Worker — service-binding only, no public route.
+# Deploy: wrangler deploy (from this directory).
+name = "portfolio-contact-mailer"
+main = "src/index.ts"
+compatibility_date = "2026-12-27"
+workers_dev = false
+
+# Cloudflare Email Sending, locked to the one verified destination.
+# Free on Workers Free for verified destination addresses; no secret.
+[[send_email]]
+name = "EMAIL"
+destination_address = "ademr.dev@gmail.com"
