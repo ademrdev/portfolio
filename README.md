@@ -70,15 +70,16 @@ reply to the inquiry — not sold, no newsletter, not shared.
 
 ## Resume
 
-`static/resume.pdf` (English, linked from `/en/`) and
-`static/resume-id.pdf` (Indonesian, linked from `/`) are one-page,
-ATS-friendly resumes (selectable text, single column, standard headings)
-styled to match the site's terminal-lab identity and generated from the
-same claims as the site (6+ years, 10+ projects, CTO/Rust/freelance
-history, named projects + Relora; no invented metrics). Regenerate with
-`python3 scripts/generate-resume.py` (standard library only) after any
-copy change in `src/lib/content/`. They intentionally contain no email
-or phone; contact goes through the site form. The original resume on the
+`static/resume.pdf`/`resume.docx` (English, PDF linked from `/en/`) and
+`static/resume-id.pdf`/`resume-id.docx` (Indonesian, PDF linked from `/`)
+are one-page A4, ATS-friendly resumes (selectable text, single column,
+standard headings) generated from single-source copy in
+`scripts/generate-resume.py` (standard library only). Claims: 6+ years,
+10+ projects, CTO leading a 10+ engineer team, Rust/freelance history,
+named projects + Relora; no invented metrics, education omitted by Ade's
+decision. Contact: ademr.dev@gmail.com, ademr.dev, GitHub, LinkedIn
+(linkedin.com/in/ademrdev); no phone. XYZ-style bullets use scope proxies
+(team/project counts) where outcome numbers are confidential/unknown. The original resume on the
 old site could not be downloaded (boot-gated, no exposed link), so Ade
 should diff these against his original and swap if he prefers it.
 

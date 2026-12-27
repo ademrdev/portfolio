@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Generate static/resume.pdf (EN) and static/resume-id.pdf (ID).
+"""Generate resume PDF+DOCX (EN+ID) from single-source copy below.
 
 One-page, ATS-friendly (real selectable text, single column, standard
 headings), print-friendly (white background), styled to match the site's
 terminal-lab identity (ink + rust accent + mono micro-labels).
 
-Claims mirror src/lib/content/{en,id}.ts exactly — edit copy there first,
-then here. No email/phone by design: contact goes through ademr.dev form.
+Claims mirror site; email/LinkedIn included, education omitted by Ade decision,
+CTO team 10+ is only new number, no invented metrics.
 
 Pure standard library: writes PDF 1.4 with built-in Helvetica/Courier, so
 any machine can regenerate it. Text widths use PIL + Liberation Sans
@@ -198,24 +198,23 @@ EN = {
     "availability": "Available for full-time roles and freelance projects",
     "summary_h": "SUMMARY",
     "summary": (
-        "Software engineer specializing in Rust, embedded systems, IoT, and full-stack "
-        "development. 6+ years building production-grade systems from firmware to "
-        "backends - reliable, measurable, and maintainable."
+        "Software engineer and former CTO specializing in Rust, embedded systems, IoT, "
+        "and full-stack development. 6+ years, 10+ projects shipped, led a 10+ engineer "
+        "team building production systems from firmware to backend."
     ),
     "stats": [("6+", "YEARS OF EXPERIENCE"), ("10+", "PROJECTS SHIPPED"), ("Rust", "PRIMARY SYSTEMS LANGUAGE")],
     "exp_h": "EXPERIENCE",
     "experience": [
         ("Chief Technology Officer", "PT Sans Athan Group", "Jan 2025 - Apr 2026", [
-            "Led technology direction and product delivery, from system architecture to release.",
-            "Owned stack decisions and engineering quality across the team.",
+            "Led a 10+ engineer team delivering production systems, by owning architecture, stack decisions, and release quality.",
+            "Set technology direction across firmware-to-backend scope, by aligning product delivery with engineering standards.",
         ]),
         ("Rust Engineer", "", "Sep 2024 - Dec 2024", [
-            "Built high-performance backend services and systems in Rust.",
-            "Worked on data integration and observability for production services.",
+            "Built production Rust backend services, by implementing data integration with explicit, type-safe APIs.",
+            "Improved operability of production services, by adding observability (tracing/metrics) without sacrificing performance.",
         ]),
         ("Freelance Software Engineer", "Various clients", "2020 - 2024", [
-            "Shipped 10+ client projects from concept to production.",
-            "Full-stack applications, IoT/embedded systems, and internal tooling.",
+            "Shipped 10+ client projects concept-to-production, by owning full-stack, IoT/embedded, and internal-tooling delivery end to end.",
         ]),
     ],
     "proj_h": "SELECTED PROJECTS",
@@ -231,7 +230,7 @@ EN = {
         ("Frontend", "SvelteKit, TypeScript, Tailwind CSS, WebRTC"),
         ("Platform & Tools", "Nix / NixOS, Linux, CI/CD, OpenTelemetry, Git"),
     ],
-    "footer": "Contact via the form at ademr.dev - I read every message that comes in.",
+    "footer": "ademr.dev | github.com/ademrdev | linkedin.com/in/ademrdev",
 }
 
 ID = {
@@ -243,24 +242,23 @@ ID = {
     "availability": "Terbuka untuk peluang full-time dan proyek freelance",
     "summary_h": "RINGKASAN",
     "summary": (
-        "Software engineer spesialisasi Rust, embedded systems, IoT, dan pengembangan "
-        "full-stack. 6+ tahun membangun sistem production-grade dari firmware hingga "
-        "backend - andal, terukur, dan mudah dirawat."
+        "Software engineer dan mantan CTO, spesialisasi Rust, embedded systems, IoT, dan "
+        "full-stack. 6+ tahun, 10+ proyek terkirim, memimpin tim 10+ engineer membangun "
+        "sistem production dari firmware hingga backend."
     ),
     "stats": [("6+", "TAHUN PENGALAMAN"), ("10+", "PROYEK TERKIRIM"), ("Rust", "BAHASA UTAMA SISTEM")],
     "exp_h": "PENGALAMAN",
     "experience": [
         ("Chief Technology Officer", "PT Sans Athan Group", "Jan 2025 - Apr 2026", [
-            "Memimpin arah teknologi dan pengiriman produk, dari arsitektur sistem hingga rilis.",
-            "Memegang keputusan stack dan kualitas engineering tim.",
+            "Memimpin tim 10+ engineer mengirim sistem production, dengan memegang arsitektur, keputusan stack, dan kualitas rilis.",
+            "Menetapkan arah teknologi cakupan firmware-hingga-backend, dengan menyelaraskan pengiriman produk dan standar engineering.",
         ]),
         ("Rust Engineer", "", "Sep 2024 - Des 2024", [
-            "Membangun layanan backend dan sistem berperforma tinggi dengan Rust.",
-            "Mengerjakan integrasi data dan observability untuk layanan production.",
+            "Membangun layanan backend Rust production, dengan integrasi data dan API type-safe yang eksplisit.",
+            "Meningkatkan operabilitas layanan production, dengan observability (tracing/metrics) tanpa mengorbankan performa.",
         ]),
         ("Freelance Software Engineer", "Klien beragam", "2020 - 2024", [
-            "Mengirim 10+ proyek klien dari konsep hingga production.",
-            "Aplikasi full-stack, sistem IoT/embedded, dan tooling internal.",
+            "Mengirim 10+ proyek klien konsep-hingga-production, dengan memegang pengiriman full-stack, IoT/embedded, dan tooling internal end-to-end.",
         ]),
     ],
     "proj_h": "PROYEK PILIHAN",
@@ -276,7 +274,7 @@ ID = {
         ("Frontend", "SvelteKit, TypeScript, Tailwind CSS, WebRTC"),
         ("Platform & Tools", "Nix / NixOS, Linux, CI/CD, OpenTelemetry, Git"),
     ],
-    "footer": "Kontak lewat formulir di ademr.dev - saya membaca setiap pesan yang masuk.",
+    "footer": "ademr.dev | github.com/ademrdev | linkedin.com/in/ademrdev",
 }
 
 
@@ -284,7 +282,7 @@ def section(pdf, label, y):
     pdf.text(label, MARGIN, y, 8.5, bold=True, color=RUST_DARK, mono=True)
     w = text_w(label, 8.5, mono=True)
     pdf.line(MARGIN + w + 10, y + 5, CONTENT_W - w - 10)
-    return y + 19
+    return y + 16
 
 
 def render(c):
@@ -310,14 +308,18 @@ def render(c):
     cx += pdf.text("github.com/ademrdev", cx, y, 9.5, color=BODY, link="https://github.com/ademrdev") + 8
     pdf.text("|", cx, y, 9.5, color=MUTED)
     cx += 12
-    pdf.text(c["location"], cx, y, 9.5, color=BODY)
+    pdf.text("linkedin.com/in/ademrdev", cx, y, 9.5, color=BODY, link="https://www.linkedin.com/in/ademrdev")
+    y += 18
+    pdf.text("ademr.dev@gmail.com", x, y, 9.5, bold=True, color=INK, link="mailto:ademr.dev@gmail.com")
+    pdf.text("|", x + 128, y, 9.5, color=MUTED)
+    pdf.text(c["location"], x + 140, y, 9.5, color=BODY)
     y += 20
     pdf.circle(x + 4, y + 5, 3.2, GREEN)
     pdf.text(c["availability"], x + 13, y, 9.5, color=BODY)
-    y += 32
+    y += 24
 
     y = section(pdf, c["summary_h"], y)
-    y = pdf.para(c["summary"], x, y, CONTENT_W, size=10.5, leading=15.5)
+    y = pdf.para(c["summary"], x, y, CONTENT_W, size=10.5, leading=14.5)
     y += 14
 
     # Stat strip
@@ -329,7 +331,7 @@ def render(c):
         pdf.text(label, bx, y + 38, 7, bold=True, color=MUTED, mono=True)
         if i:
             pdf.rect(x + i * (box_w + 8) - 4, y + 9, 0.7, 34, RULE)
-    y += 58 + 24
+    y += 58 + 16
 
     y = section(pdf, c["exp_h"], y)
     for role, org, period, bullets in c["experience"]:
@@ -341,7 +343,7 @@ def render(c):
         for b in bullets:
             pdf.text("-", x + 2, y, 9.5, bold=True, color=RUST)
             y = pdf.para(b, x + 14, y, CONTENT_W - 14, size=10, leading=14)
-        y += 12
+        y += 8
 
     y = section(pdf, c["proj_h"], y)
     for name, desc, link_label, url in c["projects"]:
@@ -351,7 +353,7 @@ def render(c):
             pdf.text(link_label, x + CONTENT_W - lw, y + 1, 8.5, color=RUST_DARK, mono=True, link=url)
         y += 17
         y = pdf.para(desc, x, y, CONTENT_W, size=10, leading=14, color=BODY)
-        y += 11
+        y += 7
 
     y = section(pdf, c["skills_h"], y)
     for title, items in c["skills"]:
@@ -367,8 +369,64 @@ def render(c):
     return pdf.build()
 
 
+# --- DOCX twin (stdlib zip + WordprocessingML, single column) ---------------
+def _x(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+def _para(text, size=20, bold=False, color="292C30", after=80, caps=False):
+    b = "<w:b/>" if bold else ""
+    c = "<w:caps/>" if caps else ""
+    return (f'<w:p><w:pPr><w:spacing w:after="{after}"/></w:pPr><w:r><w:rPr>{b}{c}'
+            f'<w:sz w:val="{size}"/><w:color w:val="{color}"/></w:rPr>'
+            f'<w:t xml:space="preserve">{_x(text)}</w:t></w:r></w:p>')
+
+def render_docx(c):
+    import zipfile
+    from io import BytesIO
+    body = [_para("Ade Muhamad Ramdani", 44, True, "0A0D0F", 40),
+            _para(c["role"], 20, True, "9E420F", 60, caps=True),
+            _para("ademr.dev@gmail.com | ademr.dev | github.com/ademrdev | "
+                  "linkedin.com/in/ademrdev | " + c["location"], 19, after=40),
+            _para(c["availability"], 19, after=160),
+            _para(c["summary_h"], 17, True, "9E420F", 60, caps=True),
+            _para(c["summary"], 21, after=80),
+            _para(" | ".join(f"{v} {l.title()}" for v, l in c["stats"]), 19, True, after=160),
+            _para(c["exp_h"], 17, True, "9E420F", 60, caps=True)]
+    for role, org, period, bullets in c["experience"]:
+        body.append(_para(role + (f" - {org}" if org else "") + f" ({period})", 22, True, "0A0D0F", 40))
+        body += [_para("- " + b, 20, after=40) for b in bullets]
+    body.append(_para(c["proj_h"], 17, True, "9E420F", 60, caps=True))
+    for name, desc, link_label, _url in c["projects"]:
+        body.append(_para(name + (f" ({link_label})" if link_label else ""), 21, True, "0A0D0F", 20))
+        body.append(_para(desc, 20, after=80))
+    body.append(_para(c["skills_h"], 17, True, "9E420F", 60, caps=True))
+    body += [_para(f"{t}: {i}", 20, after=40) for t, i in c["skills"]]
+    sect = ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>')
+    doc = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+           f'<w:body>{"".join(body)}{sect}</w:body></w:document>')
+    types = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+             '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+             '<Default Extension="xml" ContentType="application/xml"/>'
+             '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
+    rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
+    buf = BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", types)
+        z.writestr("_rels/.rels", rels)
+        z.writestr("word/document.xml", doc)
+    return buf.getvalue()
+
+
 if __name__ == "__main__":
     for copy in (EN, ID):
         out = ROOT / "static" / copy["file"]
         out.write_bytes(render(copy))
         print(f"wrote {out} ({out.stat().st_size} bytes)")
+        docx_out = out.with_suffix(".docx")
+        docx_out.write_bytes(render_docx(copy))
+        print(f"wrote {docx_out} ({docx_out.stat().st_size} bytes)")
