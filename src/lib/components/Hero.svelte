@@ -56,7 +56,11 @@
 				<Button href="#contact" variant="outline" class="w-full sm:w-auto">
 					{content.hero.ctaContact}
 				</Button>
-				<Button href="/resume.pdf" variant="ghost" class="w-full sm:w-auto">
+				<Button
+					href={content.locale === 'id' ? '/resume-id.pdf' : '/resume.pdf'}
+					variant="ghost"
+					class="w-full sm:w-auto"
+				>
 					{content.nav.resume}
 					<span aria-hidden="true">↗</span>
 				</Button>

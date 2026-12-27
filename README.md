@@ -70,13 +70,17 @@ reply to the inquiry — not sold, no newsletter, not shared.
 
 ## Resume
 
-`static/resume.pdf` is a refined one-page resume generated from the same
-claims as the site (6+ years, 10+ projects, CTO/Rust/freelance history,
-named projects + Relora). Currency checked 2026-12-26: dates, roles, and
-projects match the site copy exactly. It intentionally contains no email
+`static/resume.pdf` (English, linked from `/en/`) and
+`static/resume-id.pdf` (Indonesian, linked from `/`) are one-page,
+ATS-friendly resumes (selectable text, single column, standard headings)
+styled to match the site's terminal-lab identity and generated from the
+same claims as the site (6+ years, 10+ projects, CTO/Rust/freelance
+history, named projects + Relora; no invented metrics). Regenerate with
+`python3 scripts/generate-resume.py` (standard library only) after any
+copy change in `src/lib/content/`. They intentionally contain no email
 or phone; contact goes through the site form. The original resume on the
 old site could not be downloaded (boot-gated, no exposed link), so Ade
-should diff this against his original and swap if he prefers it.
+should diff these against his original and swap if he prefers it.
 
 ## Dependency policy
 
